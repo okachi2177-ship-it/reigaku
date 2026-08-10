@@ -75,7 +75,7 @@ export default function AboutPage() {
                   className="text-[#B8960C] text-sm tracking-widest text-center"
                   style={{ fontFamily: "var(--font-noto-sans-jp), sans-serif" }}
                 >
-                  代表コンサルタント
+                  提唱者
                 </p>
               </div>
             </FadeInSection>
@@ -220,7 +220,7 @@ export default function AboutPage() {
                     className="text-[#B8960C] font-bold"
                     style={{ fontFamily: "var(--font-noto-serif-jp), serif" }}
                   >
-                    代表コンサルタント
+                    提唱者
                   </p>
                   <p
                     className="text-[#2D2D2D] text-xl font-bold mt-1"
@@ -278,7 +278,7 @@ export default function AboutPage() {
                     className="text-white/50 text-sm w-44 shrink-0"
                     style={{ fontFamily: "var(--font-noto-sans-jp), sans-serif" }}
                   >
-                    代表コンサルタント
+                    提唱者
                   </span>
                   <span
                     className="text-white font-bold"

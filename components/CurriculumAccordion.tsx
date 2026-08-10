@@ -227,8 +227,8 @@ const phases: PhaseGroup[] = [
       },
       {
         day: 14,
-        summary: "零会50日参加後に最終奥義を伝授",
-        topics: [t("最終奥義を伝授（零会50日参加後）")],
+        summary: "REI Lounge 50日参加後に最終奥義を伝授",
+        topics: [t("最終奥義を伝授（REI Lounge 50日参加後）")],
         isSpecial: true,
       },
     ],
@@ -388,7 +388,7 @@ export default function CurriculumAccordion() {
                             className="text-[#2D2D2D]/60 text-sm"
                             style={{ fontFamily: "var(--font-noto-sans-jp), sans-serif" }}
                           >
-                            零会に50日間参加された方のみに、
+                            REI Lounge に50日間参加された方のみに、
                             <br className="hidden sm:block" />
                             マンツーマンで最終奥義をお伝えします。
                           </p>

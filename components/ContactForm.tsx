@@ -245,9 +245,9 @@ export default function ContactForm() {
             <option value="" disabled>
               選択してください
             </option>
-            <option value="trial">零会無料体験申し込み</option>
+            <option value="trial">REI Lounge 無料体験申し込み</option>
             <option value="training">マンツーマントレーニングについて</option>
-            <option value="reikai">零会について</option>
+            <option value="reikai">REI Lounge について</option>
             <option value="other">その他</option>
           </select>
           <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#B8960C]">

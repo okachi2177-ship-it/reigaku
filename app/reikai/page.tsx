@@ -2,13 +2,24 @@ import type { Metadata } from "next";
 import FadeInSection from "@/components/FadeInSection";
 import ContactCTA from "@/components/ContactCTA";
 import FreeTrialCTA from "@/components/FreeTrialCTA";
+import SectionNav from "@/components/SectionNav";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "零会 | Zoomで集まって荷をおろす会",
+  title: "REI Lounge | Zoomで集まって荷をおろす会",
   description:
-    "零会はZoomで集まって荷をおろす会です。平日毎晩22:05〜、荷おろし・不足を疑う・日替わりメソッドで振動数を上げます。月額13,200円（税込）。零学マンツーマントレーニング受講者は6ヶ月間無料。",
+    "REI Lounge はZoomで集まって荷をおろす会です。平日毎晩22:05〜、荷おろし・不足を疑う・日替わりメソッドで振動数を上げます。月額13,200円（税込）。零学マンツーマントレーニング受講者は6ヶ月間無料。",
 };
+
+const sectionNavItems = [
+  { id: "about", label: "REI Loungeとは" },
+  { id: "check", label: "セルフチェック" },
+  { id: "practice", label: "不足を疑う" },
+  { id: "menu", label: "日替わりメニュー" },
+  { id: "examples", label: "荷おろし例文" },
+  { id: "details", label: "詳細・料金" },
+  { id: "benefit", label: "特典" },
+];
 
 const timeSchedule = [
   { time: "22:05〜22:25", activity: "荷おろし", description: "日々の思いや感情を紙に書き出す" },
@@ -231,7 +242,7 @@ export default function ReikaiPage() {
               className="text-4xl sm:text-5xl font-bold text-white mb-6"
               style={{ fontFamily: "var(--font-noto-serif-jp), serif" }}
             >
-              零会
+              REI Lounge
             </h1>
             <p
               className="text-white/60 text-lg max-w-2xl"
@@ -243,8 +254,13 @@ export default function ReikaiPage() {
         </div>
       </section>
 
-      {/* 零会とは */}
-      <section className="py-24 px-4 sm:px-8 lg:px-16 bg-[#FAFAF5]">
+      <SectionNav items={sectionNavItems} />
+
+      {/* REI Lounge とは */}
+      <section
+        id="about"
+        className="scroll-mt-32 sm:scroll-mt-40 py-24 px-4 sm:px-8 lg:px-16 bg-[#FAFAF5]"
+      >
         <div className="max-w-4xl mx-auto">
           <FadeInSection>
             <div className="text-center mb-16">
@@ -258,7 +274,7 @@ export default function ReikaiPage() {
                 className="text-3xl sm:text-4xl font-bold text-[#2D2D2D]"
                 style={{ fontFamily: "var(--font-noto-serif-jp), serif" }}
               >
-                零会とは
+                REI Lounge とは
               </h2>
             </div>
           </FadeInSection>
@@ -270,7 +286,7 @@ export default function ReikaiPage() {
                 style={{ fontFamily: "var(--font-noto-sans-jp), sans-serif" }}
               >
                 <p>
-                  零会とは、Zoomで集まって<strong className="text-[#2D2D2D]">荷をおろす会</strong>です。
+                  REI Lounge とは、Zoomで集まって<strong className="text-[#2D2D2D]">荷をおろす会</strong>です。
                 </p>
                 <p>
                   それでは荷とは何のか？人間は生きていると様々な思いや感情を抱いています。例えば、「悲しいこと、怒り、裏切り、退屈、期待、過去に経験した喜び、幸せ、仕事のこと、お金のこと」などなど。これらを荷として知らぬうちに自分にたくさんのせています。
@@ -313,7 +329,7 @@ export default function ReikaiPage() {
                   <p className="text-[#C9A84C]">「人と摩擦があってもいい」</p>
                 </div>
                 <p>
-                  零会のメンバーになると、荷おろしの例文を送らせていただきますので、まずはそれを見ながら書いてみてください。疑問点などがある方はいつでもミュートを外して質問することも可能です。
+                  REI Lounge のメンバーになると、荷おろしの例文を送らせていただきますので、まずはそれを見ながら書いてみてください。疑問点などがある方はいつでもミュートを外して質問することも可能です。
                 </p>
               </div>
             </div>
@@ -322,7 +338,10 @@ export default function ReikaiPage() {
       </section>
 
       {/* 荷をのせている度チェック */}
-      <section className="py-24 px-4 sm:px-8 lg:px-16 bg-[#1A1A40]">
+      <section
+        id="check"
+        className="scroll-mt-32 sm:scroll-mt-40 py-24 px-4 sm:px-8 lg:px-16 bg-[#1A1A40]"
+      >
         <div className="max-w-4xl mx-auto">
           <FadeInSection>
             <div className="text-center mb-16">
@@ -401,7 +420,10 @@ export default function ReikaiPage() {
       </section>
 
       {/* 不足を疑う */}
-      <section className="py-24 px-4 sm:px-8 lg:px-16 bg-[#FAFAF5]">
+      <section
+        id="practice"
+        className="scroll-mt-32 sm:scroll-mt-40 py-24 px-4 sm:px-8 lg:px-16 bg-[#FAFAF5]"
+      >
         <div className="max-w-4xl mx-auto">
           <FadeInSection>
             <div className="text-center mb-16">
@@ -465,7 +487,10 @@ export default function ReikaiPage() {
       </section>
 
       {/* 日替わりメニュー */}
-      <section className="py-24 px-4 sm:px-8 lg:px-16 bg-[#1A1A40]">
+      <section
+        id="menu"
+        className="scroll-mt-32 sm:scroll-mt-40 py-24 px-4 sm:px-8 lg:px-16 bg-[#1A1A40]"
+      >
         <div className="max-w-6xl mx-auto">
           <FadeInSection>
             <div className="text-center mb-16">
@@ -473,7 +498,7 @@ export default function ReikaiPage() {
                 className="text-[#B8960C] text-sm tracking-widest mb-4"
                 style={{ fontFamily: "var(--font-noto-sans-jp), sans-serif" }}
               >
-                DAILY MENU
+                LOUNGE MENU
               </p>
               <h2
                 className="text-3xl sm:text-4xl font-bold text-white"
@@ -517,7 +542,10 @@ export default function ReikaiPage() {
       </section>
 
       {/* 荷おろし例文 */}
-      <section className="py-24 px-4 sm:px-8 lg:px-16 bg-[#FAFAF5]">
+      <section
+        id="examples"
+        className="scroll-mt-32 sm:scroll-mt-40 py-24 px-4 sm:px-8 lg:px-16 bg-[#FAFAF5]"
+      >
         <div className="max-w-6xl mx-auto">
           <FadeInSection>
             <div className="text-center mb-16">
@@ -537,7 +565,7 @@ export default function ReikaiPage() {
                 className="text-[#2D2D2D]/60 mt-4 text-sm"
                 style={{ fontFamily: "var(--font-noto-sans-jp), sans-serif" }}
               >
-                零会のメンバーには詳細な例文集をお送りします。まずは参考にしてみてください。
+                REI Lounge のメンバーには詳細な例文集をお送りします。まずは参考にしてみてください。
               </p>
             </div>
           </FadeInSection>
@@ -571,8 +599,11 @@ export default function ReikaiPage() {
         </div>
       </section>
 
-      {/* 零会詳細・タイムスケジュール・料金 */}
-      <section className="py-24 px-4 sm:px-8 lg:px-16 bg-[#1A1A40]">
+      {/* REI Lounge 詳細・タイムスケジュール・料金 */}
+      <section
+        id="details"
+        className="scroll-mt-32 sm:scroll-mt-40 py-24 px-4 sm:px-8 lg:px-16 bg-[#1A1A40]"
+      >
         <div className="max-w-6xl mx-auto">
           <FadeInSection>
             <div className="text-center mb-16">
@@ -586,7 +617,7 @@ export default function ReikaiPage() {
                 className="text-3xl sm:text-4xl font-bold text-white"
                 style={{ fontFamily: "var(--font-noto-serif-jp), serif" }}
               >
-                零会詳細
+                REI Lounge 詳細
               </h2>
             </div>
           </FadeInSection>
@@ -736,7 +767,10 @@ export default function ReikaiPage() {
       </section>
 
       {/* マンツーマントレーニング特典 */}
-      <section className="py-24 px-4 sm:px-8 lg:px-16 bg-[#FAFAF5]">
+      <section
+        id="benefit"
+        className="scroll-mt-32 sm:scroll-mt-40 py-24 px-4 sm:px-8 lg:px-16 bg-[#FAFAF5]"
+      >
         <div className="max-w-4xl mx-auto">
           <FadeInSection>
             <div className="text-center mb-16">
@@ -766,7 +800,7 @@ export default function ReikaiPage() {
                     className="text-white font-bold text-xl mb-4"
                     style={{ fontFamily: "var(--font-noto-serif-jp), serif" }}
                   >
-                    零会 無料チケット特典
+                    REI Lounge 無料チケット特典
                   </h3>
                   <p
                     className="text-white/70 text-sm leading-relaxed mb-4"
@@ -774,7 +808,7 @@ export default function ReikaiPage() {
                   >
                     零学マンツーマントレーニング受講者には、受講開始から
                     <strong className="text-[#C9A84C]">6ヶ月間</strong>、
-                    零会への参加チケットを無料でプレゼント。
+                    REI Lounge への参加チケットを無料でプレゼント。
                   </p>
                   <p
                     className="text-[#C9A84C] text-lg font-bold"

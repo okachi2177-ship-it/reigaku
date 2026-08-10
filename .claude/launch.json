@@ -12,6 +12,13 @@
       "runtimeExecutable": "cmd",
       "runtimeArgs": ["/c", "npm run dev -- --port 3004"],
       "port": 3004
+    },
+    {
+      "name": "reigaku-worktree",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "npm run dev"],
+      "port": 3000,
+      "autoPort": true
     }
   ]
 }

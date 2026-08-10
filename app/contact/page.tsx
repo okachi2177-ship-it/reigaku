@@ -5,7 +5,7 @@ import ContactForm from "@/components/ContactForm";
 export const metadata: Metadata = {
   title: "お問い合わせ | 零学マネジメント",
   description:
-    "零学マネジメントへのお問い合わせはこちら。マンツーマントレーニングや零会に関するご質問、ご相談をお気軽にどうぞ。",
+    "零学マネジメントへのお問い合わせはこちら。マンツーマントレーニングや REI Lounge に関するご質問、ご相談をお気軽にどうぞ。",
 };
 
 export default function ContactPage() {
@@ -41,7 +41,7 @@ export default function ContactPage() {
                 style={{ fontFamily: "var(--font-noto-sans-jp), sans-serif" }}
               >
                 零学マネジメントへのお問い合わせ、
-                マンツーマントレーニングや零会に関するご質問・ご相談はこちらから。
+                マンツーマントレーニングや REI Lounge に関するご質問・ご相談はこちらから。
                 <br />
                 3営業日以内にご連絡いたします。
               </p>

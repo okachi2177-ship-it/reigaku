@@ -24,7 +24,7 @@ export default function FreeTrialCTA() {
             >
               コンサルタントと 1 対 1 で
               <br />
-              零会無料体験
+              REI Lounge 無料体験
             </h2>
 
             {/* 時間 */}
@@ -52,7 +52,7 @@ export default function FreeTrialCTA() {
               className="inline-block bg-[#B8960C] hover:bg-[#C9A84C] text-white px-10 py-4 text-sm tracking-widest transition-colors duration-200"
               style={{ fontFamily: "var(--font-noto-sans-jp), sans-serif" }}
             >
-              零会無料体験のお申込みは →
+              REI Lounge 無料体験のお申込みは →
             </Link>
           </div>
         </FadeInSection>

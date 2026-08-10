@@ -7,7 +7,7 @@ export default function ContactCTA() {
     <section className="py-20 px-4 sm:px-8 lg:px-16 bg-[#FAFAF5]">
       <div className="max-w-3xl mx-auto text-center">
         <FadeInSection>
-          <div className="border border-[#B8960C]/30 p-12">
+          <div className="border border-[#B8960C]/30 p-6 sm:p-12">
             <p
               className="text-[#B8960C] text-sm tracking-widest mb-4"
               style={{ fontFamily: "var(--font-noto-sans-jp), sans-serif" }}

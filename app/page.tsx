@@ -4,6 +4,7 @@ import FadeInSection from "@/components/FadeInSection";
 import ContactCTA from "@/components/ContactCTA";
 import FreeTrialCTA from "@/components/FreeTrialCTA";
 import TestimonialsCarousel from "@/components/TestimonialsCarousel";
+import BookletDownloadButton from "@/components/BookletDownloadButton";
 
 export const metadata: Metadata = {
   title: "零学マネジメント | 偏った思考を零ポイントに戻す学問",
@@ -130,14 +131,7 @@ export default function Home() {
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="/downloads/reigaku-booklet.pdf"
-              download
-              className="inline-block bg-[#B8960C] hover:bg-[#C9A84C] text-white px-8 py-4 text-sm tracking-widest transition-all duration-200 hover:shadow-lg hover:shadow-[#B8960C]/20"
-              style={{ fontFamily: "var(--font-noto-sans-jp), sans-serif" }}
-            >
-              無料小冊子をダウンロード
-            </a>
+            <BookletDownloadButton className="inline-block bg-[#B8960C] hover:bg-[#C9A84C] text-white px-8 py-4 text-sm tracking-widest transition-all duration-200 hover:shadow-lg hover:shadow-[#B8960C]/20" />
             <Link
               href="/contact"
               className="inline-block border border-[#B8960C] text-[#B8960C] hover:bg-[#B8960C] hover:text-white px-8 py-4 text-sm tracking-widest transition-all duration-200"
@@ -573,18 +567,10 @@ export default function Home() {
               className="text-white/60 text-sm sm:text-base leading-relaxed mb-10"
               style={{ fontFamily: "var(--font-noto-sans-jp), sans-serif" }}
             >
-              零学の基礎理論から実践まで、
-              わかりやすくまとめた入門小冊子です。
-              まずはここから零学を体験してください。
+              零学の考え方をテーマごとにまとめた小冊子を4冊ご用意しました。
+              気になる1冊を選んで、まずはここから零学を体験してください。
             </p>
-            <a
-              href="/downloads/reigaku-booklet.pdf"
-              download
-              className="inline-block bg-[#B8960C] hover:bg-[#C9A84C] text-white px-12 py-5 text-sm tracking-widest transition-all duration-200 hover:shadow-xl hover:shadow-[#B8960C]/30"
-              style={{ fontFamily: "var(--font-noto-sans-jp), sans-serif" }}
-            >
-              無料小冊子をダウンロード
-            </a>
+            <BookletDownloadButton className="inline-block bg-[#B8960C] hover:bg-[#C9A84C] text-white px-12 py-5 text-sm tracking-widest transition-all duration-200 hover:shadow-xl hover:shadow-[#B8960C]/30" />
           </FadeInSection>
         </div>
       </section>

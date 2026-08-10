@@ -1,5 +1,6 @@
 import Link from "next/link";
 import FadeInSection from "./FadeInSection";
+import BookletDownloadButton from "./BookletDownloadButton";
 
 export default function ContactCTA() {
   return (
@@ -35,14 +36,7 @@ export default function ContactCTA() {
               >
                 お問い合わせはこちら
               </Link>
-              <a
-                href="/downloads/reigaku-booklet.pdf"
-                download
-                className="inline-block border border-[#B8960C] text-[#B8960C] hover:bg-[#B8960C] hover:text-white px-10 py-4 text-sm tracking-widest transition-colors duration-200"
-                style={{ fontFamily: "var(--font-noto-sans-jp), sans-serif" }}
-              >
-                無料小冊子をダウンロード
-              </a>
+              <BookletDownloadButton className="inline-block border border-[#B8960C] text-[#B8960C] hover:bg-[#B8960C] hover:text-white px-10 py-4 text-sm tracking-widest transition-colors duration-200" />
             </div>
           </div>
         </FadeInSection>

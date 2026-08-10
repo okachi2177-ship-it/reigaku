@@ -21,8 +21,44 @@ test.describe("ホームページ", () => {
     page,
   }) => {
     await expect(
-      page.getByRole("link", { name: "無料小冊子をダウンロード" }).first()
+      page.getByRole("button", { name: "無料小冊子をダウンロード" }).first()
     ).toBeVisible();
+  });
+
+  test("小冊子モーダル: 4冊から1冊選んでダウンロードできる", async ({ page }) => {
+    await page
+      .getByRole("button", { name: "無料小冊子をダウンロード" })
+      .first()
+      .click();
+
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+
+    const titles = [
+      "その「いい気分」は本当にいい気分？",
+      "エゴと観察者",
+      "不足か、充足か。",
+      "頭の中のお喋りが止まらなくてしんどい、あなたへ。",
+    ];
+    for (const title of titles) {
+      await expect(dialog.getByText(title)).toBeVisible();
+    }
+
+    // 未選択のうちはダウンロードリンクが有効化されていない
+    await expect(
+      dialog.getByRole("link", { name: "ダウンロードする" })
+    ).toHaveCount(0);
+
+    await dialog.getByText(titles[0]).click();
+
+    const downloadLink = dialog.getByRole("link", {
+      name: "ダウンロードする",
+    });
+    await expect(downloadLink).toBeVisible();
+    await expect(downloadLink).toHaveAttribute(
+      "href",
+      `/downloads/20260810/${encodeURIComponent(`${titles[0]}.pdf`)}`
+    );
   });
 
   test("ヒーローセクション: CTAボタン「お問い合わせ」が表示される", async ({

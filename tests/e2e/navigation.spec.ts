@@ -1,6 +1,10 @@
 import { test, expect } from "@playwright/test";
 
 test.describe("ナビゲーション", () => {
+  // デスクトップナビは `hidden md:flex` のため、mobile-chrome プロジェクト
+  // （Pixel 5 / 393px）ではこのブロックが成立しない。デスクトップ幅に固定する。
+  test.use({ viewport: { width: 1280, height: 800 } });
+
   test.beforeEach(async ({ page }) => {
     await page.goto("/");
   });
@@ -14,6 +18,8 @@ test.describe("ナビゲーション", () => {
     const nav = page.getByRole("navigation", { name: "メインナビゲーション" });
     await expect(nav.getByRole("link", { name: "TOP" })).toBeVisible();
     await expect(nav.getByRole("link", { name: "サービス詳細" })).toBeVisible();
+    await expect(nav.getByRole("link", { name: "人生の経営会議" })).toBeVisible();
+    await expect(nav.getByRole("link", { name: "問いの書" })).toBeVisible();
     await expect(nav.getByRole("link", { name: "REI Lounge" })).toBeVisible();
     await expect(nav.getByRole("link", { name: "プロフィール" })).toBeVisible();
     await expect(nav.getByRole("link", { name: "お問い合わせ" })).toBeVisible();
@@ -26,6 +32,28 @@ test.describe("ナビゲーション", () => {
       .click();
     await expect(page).toHaveURL(/\/service/);
     await expect(page.getByRole("heading", { name: "サービス詳細" })).toBeVisible();
+  });
+
+  test("人生の経営会議ページへ遷移できる", async ({ page }) => {
+    await page
+      .getByRole("navigation", { name: "メインナビゲーション" })
+      .getByRole("link", { name: "人生の経営会議" })
+      .click();
+    await expect(page).toHaveURL(/\/keiei-kaigi/);
+    await expect(
+      page.getByRole("heading", { name: "人生の経営会議", exact: true })
+    ).toBeVisible();
+  });
+
+  test("問いの書ページへ遷移できる", async ({ page }) => {
+    await page
+      .getByRole("navigation", { name: "メインナビゲーション" })
+      .getByRole("link", { name: "問いの書" })
+      .click();
+    await expect(page).toHaveURL(/\/toi-no-sho/);
+    await expect(
+      page.getByRole("heading", { name: "零学 問いの書", exact: true })
+    ).toBeVisible();
   });
 
   test("REI Lounge ページへ遷移できる", async ({ page }) => {
@@ -82,6 +110,18 @@ test.describe("モバイルナビゲーション", () => {
     const mobileNav = page.getByRole("navigation", { name: "モバイルナビゲーション" });
     await expect(mobileNav).toBeVisible();
     await expect(mobileNav.getByRole("link", { name: "サービス詳細" })).toBeVisible();
+  });
+
+  test("モバイルメニュー: 最後のリンクまでクリップされずに表示される", async ({
+    page,
+  }) => {
+    await page.getByRole("button", { name: "メニューを開く" }).click();
+    const mobileNav = page.getByRole("navigation", { name: "モバイルナビゲーション" });
+    // 親の overflow-hidden + max-h によるクリップは toBeVisible では検出できないため
+    // IntersectionObserver ベースの toBeInViewport で確認する
+    await expect(
+      mobileNav.getByRole("link", { name: "お問い合わせ" })
+    ).toBeInViewport();
   });
 
   test("モバイルメニューのリンクからページに遷移できる", async ({ page }) => {

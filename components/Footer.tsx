@@ -1,12 +1,5 @@
 import Link from "next/link";
-
-const navLinks = [
-  { href: "/", label: "TOP" },
-  { href: "/service", label: "サービス詳細" },
-  { href: "/reikai", label: "REI Lounge" },
-  { href: "/about", label: "プロフィール" },
-  { href: "/contact", label: "お問い合わせ" },
-];
+import { navLinks, LINE_URL, X_URL, INSTAGRAM_URL } from "@/lib/constants";
 
 export default function Footer() {
   return (
@@ -30,7 +23,7 @@ export default function Footer() {
               {/* SNSアイコン */}
               <div className="flex items-center gap-2 mt-1">
                 <a
-                  href="https://lin.ee/TZTOM2h"
+                  href={LINE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="公式LINE"
@@ -41,7 +34,7 @@ export default function Footer() {
                   </svg>
                 </a>
                 <a
-                  href="https://x.com/reigaku_okachi?s=11"
+                  href={X_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="X (Twitter)"
@@ -52,7 +45,7 @@ export default function Footer() {
                   </svg>
                 </a>
                 <a
-                  href="https://www.instagram.com/reigaku_management"
+                  href={INSTAGRAM_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram"
@@ -107,7 +100,7 @@ export default function Footer() {
             <div className="flex gap-4">
               {/* LINE */}
               <a
-                href="https://lin.ee/TZTOM2h"
+                href={LINE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 border border-white/20 rounded-full flex items-center justify-center text-white/60 hover:text-[#00C300] hover:border-[#00C300] transition-colors duration-200"
@@ -119,7 +112,7 @@ export default function Footer() {
               </a>
               {/* X (Twitter) */}
               <a
-                href="https://x.com/reigaku_okachi?s=11"
+                href={X_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 border border-white/20 rounded-full flex items-center justify-center text-white/60 hover:text-white hover:border-white/60 transition-colors duration-200"
@@ -131,7 +124,7 @@ export default function Footer() {
               </a>
               {/* Instagram */}
               <a
-                href="https://www.instagram.com/reigaku_management"
+                href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 border border-white/20 rounded-full flex items-center justify-center text-white/60 hover:text-[#E4405F] hover:border-[#E4405F] transition-colors duration-200"

@@ -2,14 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-
-const navLinks = [
-  { href: "/", label: "TOP" },
-  { href: "/service", label: "サービス詳細" },
-  { href: "/reikai", label: "REI Lounge" },
-  { href: "/about", label: "プロフィール" },
-  { href: "/contact", label: "お問い合わせ" },
-];
+import { navLinks, LINE_URL, X_URL, INSTAGRAM_URL } from "@/lib/constants";
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -48,7 +41,7 @@ export default function Header() {
             </Link>
             <div className="flex items-center gap-1.5">
               <a
-                href="https://lin.ee/TZTOM2h"
+                href={LINE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="公式LINE"
@@ -63,7 +56,7 @@ export default function Header() {
                 </svg>
               </a>
               <a
-                href="https://x.com/reigaku_okachi?s=11"
+                href={X_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="X (Twitter)"
@@ -78,7 +71,7 @@ export default function Header() {
                 </svg>
               </a>
               <a
-                href="https://www.instagram.com/reigaku_management"
+                href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
@@ -96,12 +89,12 @@ export default function Header() {
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8" aria-label="メインナビゲーション">
+          <nav className="hidden md:flex items-center gap-4 lg:gap-7" aria-label="メインナビゲーション">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-sm tracking-wide transition-colors duration-200 relative group ${
+                className={`text-xs lg:text-sm tracking-wide whitespace-nowrap transition-colors duration-200 relative group ${
                   isScrolled
                     ? "text-white/90 hover:text-[#C9A84C]"
                     : "text-[#2D2D2D]/70 hover:text-[#B8960C]"
@@ -143,7 +136,7 @@ export default function Header() {
       {/* Mobile Menu */}
       <div
         className={`md:hidden transition-all duration-300 overflow-hidden ${
-          isMobileMenuOpen ? "max-h-64 opacity-100" : "max-h-0 opacity-0"
+          isMobileMenuOpen ? "max-h-[32rem] opacity-100" : "max-h-0 opacity-0"
         }`}
       >
         <nav

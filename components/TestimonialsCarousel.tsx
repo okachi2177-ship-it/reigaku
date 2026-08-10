@@ -154,14 +154,14 @@ export default function TestimonialsCarousel() {
             <button
               onClick={prev}
               aria-label="前の声を見る"
-              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 sm:-translate-x-6 w-10 h-10 bg-white border border-[#B8960C]/30 hover:border-[#B8960C] hover:bg-[#B8960C] text-[#B8960C] hover:text-white transition-all duration-200 flex items-center justify-center shadow-sm"
+              className="absolute left-0 top-1/2 -translate-y-1/2 sm:-translate-x-6 w-10 h-10 bg-white border border-[#B8960C]/30 hover:border-[#B8960C] hover:bg-[#B8960C] text-[#B8960C] hover:text-white transition-all duration-200 flex items-center justify-center shadow-sm"
             >
               ‹
             </button>
             <button
               onClick={next}
               aria-label="次の声を見る"
-              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 sm:translate-x-6 w-10 h-10 bg-white border border-[#B8960C]/30 hover:border-[#B8960C] hover:bg-[#B8960C] text-[#B8960C] hover:text-white transition-all duration-200 flex items-center justify-center shadow-sm"
+              className="absolute right-0 top-1/2 -translate-y-1/2 sm:translate-x-6 w-10 h-10 bg-white border border-[#B8960C]/30 hover:border-[#B8960C] hover:bg-[#B8960C] text-[#B8960C] hover:text-white transition-all duration-200 flex items-center justify-center shadow-sm"
             >
               ›
             </button>

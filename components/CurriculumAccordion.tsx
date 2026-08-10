@@ -257,7 +257,7 @@ export default function CurriculumAccordion() {
                 {phase.label}
               </span>
               <span
-                className="text-[#2D2D2D]/50 text-sm"
+                className="text-[#2D2D2D]/50 text-sm hidden sm:inline"
                 style={{ fontFamily: "var(--font-noto-sans-jp), sans-serif" }}
               >
                 {phase.subtitle}

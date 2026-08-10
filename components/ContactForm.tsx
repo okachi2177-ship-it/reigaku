@@ -95,7 +95,7 @@ export default function ContactForm() {
 
   if (isSubmitted) {
     return (
-      <div className="bg-white border border-[#B8960C]/20 p-12 text-center">
+      <div className="bg-white border border-[#B8960C]/20 p-8 sm:p-12 text-center">
         <div className="text-[#B8960C] text-5xl mb-6">✦</div>
         <h2
           className="text-2xl font-bold text-[#2D2D2D] mb-4"

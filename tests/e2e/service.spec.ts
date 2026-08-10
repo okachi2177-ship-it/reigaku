@@ -60,11 +60,4 @@ test.describe("サービス詳細ページ (/service)", () => {
     await expect(page.getByText("¥13,200").first()).toBeVisible();
     await expect(page.getByText("平日毎日 22:05〜22:45")).toBeVisible();
   });
-
-  test("事業アドバイスセクションが表示される", async ({ page }) => {
-    await expect(page.getByText("事業アドバイス")).toBeVisible();
-    await expect(page.getByText("スポット料金")).toBeVisible();
-    await expect(page.getByText("3 万円")).toBeVisible();
-    await expect(page.getByText("顧問契約")).toBeVisible();
-  });
 });

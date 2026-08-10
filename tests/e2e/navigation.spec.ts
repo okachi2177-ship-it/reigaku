@@ -17,7 +17,7 @@ test.describe("ナビゲーション", () => {
   test("デスクトップナビ: 全リンクが表示される", async ({ page }) => {
     const nav = page.getByRole("navigation", { name: "メインナビゲーション" });
     await expect(nav.getByRole("link", { name: "TOP" })).toBeVisible();
-    await expect(nav.getByRole("link", { name: "サービス詳細" })).toBeVisible();
+    await expect(nav.getByRole("link", { name: "零学理論完全マスターコース" })).toBeVisible();
     await expect(nav.getByRole("link", { name: "人生の経営会議" })).toBeVisible();
     await expect(nav.getByRole("link", { name: "問いの書" })).toBeVisible();
     await expect(nav.getByRole("link", { name: "REI Lounge" })).toBeVisible();
@@ -25,13 +25,13 @@ test.describe("ナビゲーション", () => {
     await expect(nav.getByRole("link", { name: "お問い合わせ" })).toBeVisible();
   });
 
-  test("サービス詳細ページへ遷移できる", async ({ page }) => {
+  test("零学理論完全マスターコースページへ遷移できる", async ({ page }) => {
     await page
       .getByRole("navigation", { name: "メインナビゲーション" })
-      .getByRole("link", { name: "サービス詳細" })
+      .getByRole("link", { name: "零学理論完全マスターコース" })
       .click();
     await expect(page).toHaveURL(/\/service/);
-    await expect(page.getByRole("heading", { name: "サービス詳細" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "零学理論完全マスターコース" })).toBeVisible();
   });
 
   test("人生の経営会議ページへ遷移できる", async ({ page }) => {
@@ -109,7 +109,7 @@ test.describe("モバイルナビゲーション", () => {
     await page.getByRole("button", { name: "メニューを開く" }).click();
     const mobileNav = page.getByRole("navigation", { name: "モバイルナビゲーション" });
     await expect(mobileNav).toBeVisible();
-    await expect(mobileNav.getByRole("link", { name: "サービス詳細" })).toBeVisible();
+    await expect(mobileNav.getByRole("link", { name: "零学理論完全マスターコース" })).toBeVisible();
   });
 
   test("モバイルメニュー: 最後のリンクまでクリップされずに表示される", async ({
@@ -128,7 +128,7 @@ test.describe("モバイルナビゲーション", () => {
     await page.getByRole("button", { name: "メニューを開く" }).click();
     await page
       .getByRole("navigation", { name: "モバイルナビゲーション" })
-      .getByRole("link", { name: "サービス詳細" })
+      .getByRole("link", { name: "零学理論完全マスターコース" })
       .click();
     await expect(page).toHaveURL(/\/service/);
   });

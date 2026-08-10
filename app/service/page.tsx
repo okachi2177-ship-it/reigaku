@@ -5,7 +5,7 @@ import FreeTrialCTA from "@/components/FreeTrialCTA";
 import CurriculumAccordion from "@/components/CurriculumAccordion";
 
 export const metadata: Metadata = {
-  title: "サービス詳細 | 零学理論完全マスターコース・REI Lounge",
+  title: "零学理論完全マスターコース・REI Lounge",
   description:
     "零学理論完全マスターコース（885,500円・税込）と REI Lounge（月額13,200円）の詳細。1対1での6ヶ月伴走サポートで永久的な変化をもたらします。",
 };
@@ -86,7 +86,7 @@ export default function ServicePage() {
               className="text-4xl sm:text-5xl font-bold text-white"
               style={{ fontFamily: "var(--font-noto-serif-jp), serif" }}
             >
-              サービス詳細
+              零学理論完全マスターコース
             </h1>
           </FadeInSection>
         </div>
@@ -107,7 +107,7 @@ export default function ServicePage() {
                 className="text-3xl sm:text-4xl font-bold text-[#2D2D2D]"
                 style={{ fontFamily: "var(--font-noto-serif-jp), serif" }}
               >
-                零学理論完全マスターコース
+                コース概要
               </h2>
             </div>
           </FadeInSection>

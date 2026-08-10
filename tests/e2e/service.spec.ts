@@ -1,24 +1,24 @@
 import { test, expect } from "@playwright/test";
 
-test.describe("サービス詳細ページ (/service)", () => {
+test.describe("零学理論完全マスターコースページ (/service)", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/service");
   });
 
   test("ページタイトルが正しい", async ({ page }) => {
-    await expect(page).toHaveTitle(/サービス詳細/);
+    await expect(page).toHaveTitle(/零学理論完全マスターコース/);
   });
 
   test("ページヒーロー: 見出しが表示される", async ({ page }) => {
     await expect(
-      page.getByRole("heading", { name: "サービス詳細" })
+      page.getByRole("heading", { name: "零学理論完全マスターコース" })
     ).toBeVisible();
   });
 
   test("零学理論完全マスターコースセクション: 見出しが表示される", async ({
     page,
   }) => {
-    await expect(page.getByText("零学理論完全マスターコース").first()).toBeVisible();
+    await expect(page.getByRole("heading", { name: "コース概要" })).toBeVisible();
   });
 
   test("零学理論完全マスターコース: 料金¥885,500が表示される", async ({ page }) => {

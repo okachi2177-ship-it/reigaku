@@ -19,18 +19,26 @@ test.describe("プロフィールページ (/about)", () => {
     await expect(page.getByText("コンサルタントプロフィール")).toBeVisible();
   });
 
-  test("代表コンサルタント「岡地俊明」が表示される", async ({ page }) => {
-    await expect(page.getByText("岡地俊明").first()).toBeVisible();
-    await expect(page.getByText("代表コンサルタント").first()).toBeVisible();
+  test("零学創設者「岡地 俊明」が表示される", async ({ page }) => {
+    await expect(page.getByText("岡地 俊明").first()).toBeVisible();
+    await expect(page.getByText("零学創設者").first()).toBeVisible();
+  });
+
+  test("プロフィールの経歴が表示される", async ({ page }) => {
+    await expect(page.getByText("1982年、神奈川県横浜市生まれ")).toBeVisible();
+    await expect(page.getByText("株式会社岡地建工社 代表取締役")).toBeVisible();
   });
 
   test("零学マネジメント理念セクションが表示される", async ({ page }) => {
     await expect(page.getByText("零学マネジメント理念")).toBeVisible();
   });
 
-  test("受講者へのメッセージセクションが表示される", async ({ page }) => {
-    await expect(page.getByText("受講者の皆さまへ")).toBeVisible();
-    await expect(page.getByText("受講者の皆さまの喜びが、")).toBeVisible();
+  test("想いセクションが表示される", async ({ page }) => {
+    await expect(
+      page.getByRole("heading", { name: "想い", exact: true })
+    ).toBeVisible();
+    await expect(page.getByText("経営に対する想い")).toBeVisible();
+    await expect(page.getByText("子どもたちへの想い")).toBeVisible();
   });
 
   test("事業概要セクションが表示される", async ({ page }) => {

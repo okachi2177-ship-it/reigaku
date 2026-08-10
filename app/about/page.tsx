@@ -453,7 +453,6 @@ export default function AboutPage() {
                   >
                     <p>零学マンツーマントレーニング</p>
                     <p>零会</p>
-                    <p>事業アドバイス（業務改善、効率化・仕組化・組織作り・新規事業・環境整備）</p>
                   </div>
                 </div>
 

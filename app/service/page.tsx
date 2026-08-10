@@ -5,30 +5,30 @@ import FreeTrialCTA from "@/components/FreeTrialCTA";
 import CurriculumAccordion from "@/components/CurriculumAccordion";
 
 export const metadata: Metadata = {
-  title: "サービス詳細 | 零学マンツーマントレーニング・零会",
+  title: "サービス詳細 | 零学理論完全マスターコース・零会",
   description:
-    "零学マンツーマントレーニング（753,500円・税込）と零会（月額13,200円）の詳細。1対1での6ヶ月伴走サポートで永久的な変化をもたらします。",
+    "零学理論完全マスターコース（885,500円・税込）と零会（月額13,200円）の詳細。1対1での6ヶ月伴走サポートで永久的な変化をもたらします。",
 };
 
 const installmentPlans = [
   {
     title: "3回払い",
-    total: "791,175円",
-    monthly: "263,725円",
+    total: "929,775円",
+    monthly: "309,925",
     fee: "手数料5%込",
     months: 3,
   },
   {
     title: "6回払い",
-    total: "791,175円",
-    monthly: "131,862円",
+    total: "929,775円",
+    monthly: "154,962",
     fee: "手数料5%込",
     months: 6,
   },
   {
     title: "12回払い",
-    total: "828,850円",
-    monthly: "69,070円",
+    total: "974,050円",
+    monthly: "81,170",
     fee: "手数料10%込",
     months: 12,
   },
@@ -38,12 +38,12 @@ const flowSteps = [
   {
     number: "01",
     title: "契約",
-    description: "トレーニング内容・条件をご確認の上、契約を締結します。",
+    description: "コース内容・条件をご確認の上、契約を締結します。",
   },
   {
     number: "02",
     title: "日程調整",
-    description: "5〜10日あたりのトレーニング日を決めます（後日変更可能）。",
+    description: "5〜10日あたりの受講日を決めます（後日変更可能）。",
   },
   {
     number: "03",
@@ -52,8 +52,8 @@ const flowSteps = [
   },
   {
     number: "04",
-    title: "トレーニング開始",
-    description: "学んだことを日常生活で実践しながらトレーニングを進めます。",
+    title: "受講開始",
+    description: "学んだことを日常生活で実践しながらコースを進めます。",
   },
   {
     number: "05",
@@ -92,7 +92,7 @@ export default function ServicePage() {
         </div>
       </section>
 
-      {/* マンツーマントレーニング Section */}
+      {/* 零学理論完全マスターコース Section */}
       <section className="py-24 px-4 sm:px-8 lg:px-16 bg-[#FAFAF5]">
         <div className="max-w-6xl mx-auto">
           <FadeInSection>
@@ -101,13 +101,13 @@ export default function ServicePage() {
                 className="text-[#B8960C] text-sm tracking-widest mb-4"
                 style={{ fontFamily: "var(--font-noto-sans-jp), sans-serif" }}
               >
-                1 ON 1 TRAINING
+                MASTER COURSE
               </p>
               <h2
                 className="text-3xl sm:text-4xl font-bold text-[#2D2D2D]"
                 style={{ fontFamily: "var(--font-noto-serif-jp), serif" }}
               >
-                零学マンツーマントレーニング
+                零学理論完全マスターコース
               </h2>
             </div>
           </FadeInSection>
@@ -128,13 +128,13 @@ export default function ServicePage() {
                       className="text-[#2D2D2D]/50 text-sm w-32 shrink-0"
                       style={{ fontFamily: "var(--font-noto-sans-jp), sans-serif" }}
                     >
-                      トレーニング時間
+                      受講時間
                     </span>
                     <span
                       className="text-[#2D2D2D] font-bold"
                       style={{ fontFamily: "var(--font-noto-serif-jp), serif" }}
                     >
-                      60〜90分 × 14日間
+                      60〜90分 × 13日間
                     </span>
                   </div>
                   <div className="flex flex-col sm:flex-row sm:items-baseline gap-2">
@@ -191,7 +191,7 @@ export default function ServicePage() {
                       className="text-[#B8960C] text-4xl font-bold"
                       style={{ fontFamily: "var(--font-noto-serif-jp), serif" }}
                     >
-                      ¥753,500
+                      ¥885,500
                     </p>
                   </div>
                 </div>
@@ -221,7 +221,7 @@ export default function ServicePage() {
                         className="text-white/70 text-sm leading-relaxed"
                         style={{ fontFamily: "var(--font-noto-sans-jp), sans-serif" }}
                       >
-                        マンツーマン受講者には、受講開始から<strong className="text-[#C9A84C]">6ヶ月間</strong>、
+                        本コース受講者には、受講開始から<strong className="text-[#C9A84C]">6ヶ月間</strong>、
                         零会への参加チケットを無料でプレゼント。
                       </p>
                       <p className="text-[#C9A84C] text-sm mt-3 font-bold"
@@ -273,7 +273,7 @@ export default function ServicePage() {
                 className="text-3xl sm:text-4xl font-bold text-[#2D2D2D]"
                 style={{ fontFamily: "var(--font-noto-serif-jp), serif" }}
               >
-                14日間のカリキュラム
+                13日間のカリキュラム
               </h2>
               <p
                 className="text-[#2D2D2D]/60 mt-4 max-w-2xl mx-auto text-sm leading-relaxed"
@@ -364,7 +364,7 @@ export default function ServicePage() {
                 className="text-3xl sm:text-4xl font-bold text-[#2D2D2D]"
                 style={{ fontFamily: "var(--font-noto-serif-jp), serif" }}
               >
-                トレーニングまでの流れ
+                受講までの流れ
               </h2>
             </div>
           </FadeInSection>
@@ -435,7 +435,7 @@ export default function ServicePage() {
                   className="text-[#2D2D2D]/60 text-sm leading-relaxed mb-8"
                   style={{ fontFamily: "var(--font-noto-sans-jp), sans-serif" }}
                 >
-                  全14日間のトレーニングを修了された方には、DAY15に終了証を添付ファイルにてお送りいたします。
+                  全13日間のコースを修了された方には、DAY14に終了証を添付ファイルにてお送りいたします。
                 </p>
                 <div className="border border-[#B8960C]/30 bg-white overflow-hidden">
                   <object

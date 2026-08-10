@@ -13,7 +13,6 @@ interface DayData {
   day: number;
   summary: string;
   topics: Topic[];
-  isSpecial?: boolean;
 }
 
 interface PhaseGroup {
@@ -23,7 +22,7 @@ interface PhaseGroup {
 }
 
 function classifyTopic(text: string): TopicType {
-  if (text.includes("（奥義）") || text.includes("最終奥義")) return "okugi";
+  if (text.includes("（奥義）")) return "okugi";
   if (text.endsWith("work") || text.includes(" work")) return "work";
   return "normal";
 }
@@ -218,18 +217,12 @@ const phases: PhaseGroup[] = [
   },
   {
     label: "完成編",
-    subtitle: "総復習と最終奥義の伝授",
+    subtitle: "全13日間の総復習",
     days: [
       {
         day: 13,
-        summary: "14日間の学びを完全に統合する",
+        summary: "13日間の学びを完全に統合する",
         topics: [t("総復習")],
-      },
-      {
-        day: 14,
-        summary: "零会50日参加後に最終奥義を伝授",
-        topics: [t("最終奥義を伝授（零会50日参加後）")],
-        isSpecial: true,
       },
     ],
   },
@@ -283,9 +276,7 @@ export default function CurriculumAccordion() {
                 <div
                   key={dayData.day}
                   className={`border transition-all duration-300 ${
-                    dayData.isSpecial
-                      ? "border-[#B8960C] shadow-[0_0_20px_rgba(184,150,12,0.15)]"
-                      : isOpen
+                    isOpen
                       ? "border-[#B8960C]"
                       : "border-[#B8960C]/20 hover:border-[#B8960C]/60"
                   } bg-white`}
@@ -338,14 +329,6 @@ export default function CurriculumAccordion() {
                             奥義 × {okugiCount}
                           </span>
                         )}
-                        {dayData.isSpecial && (
-                          <span
-                            className="text-[10px] px-2 py-0.5 bg-[#B8960C] text-white font-bold tracking-wider"
-                            style={{ fontFamily: "var(--font-noto-sans-jp), sans-serif" }}
-                          >
-                            最終奥義
-                          </span>
-                        )}
                       </div>
                     </div>
 
@@ -374,85 +357,63 @@ export default function CurriculumAccordion() {
                     }`}
                   >
                     <div className="border-t border-[#B8960C]/20 bg-[#FAFAF5] px-6 py-5">
-                      {dayData.isSpecial ? (
-                        /* Special DAY14 layout */
-                        <div className="text-center py-4">
-                          <div className="text-[#B8960C] text-3xl mb-3">✦</div>
-                          <p
-                            className="text-[#1A1A40] font-bold text-lg mb-2"
-                            style={{ fontFamily: "var(--font-noto-serif-jp), serif" }}
+                      <ul className="space-y-2">
+                        {dayData.topics.map((topic, idx) => (
+                          <li
+                            key={idx}
+                            className="flex items-center gap-3 border-l-2 border-[#B8960C]/30 pl-4 py-1"
                           >
-                            最終奥義を伝授
-                          </p>
-                          <p
-                            className="text-[#2D2D2D]/60 text-sm"
-                            style={{ fontFamily: "var(--font-noto-sans-jp), sans-serif" }}
-                          >
-                            零会に50日間参加された方のみに、
-                            <br className="hidden sm:block" />
-                            マンツーマンで最終奥義をお伝えします。
-                          </p>
-                        </div>
-                      ) : (
-                        /* Normal topic list */
-                        <ul className="space-y-2">
-                          {dayData.topics.map((topic, idx) => (
-                            <li
-                              key={idx}
-                              className="flex items-center gap-3 border-l-2 border-[#B8960C]/30 pl-4 py-1"
-                            >
-                              {topic.type === "okugi" ? (
-                                <>
-                                  <span
-                                    className="text-[#2D2D2D]/40 text-sm flex-1"
-                                    style={{
-                                      fontFamily: "var(--font-noto-sans-jp), sans-serif",
-                                    }}
-                                  >
-                                    {topic.text.replace("（奥義）", "")}
-                                  </span>
-                                  <span
-                                    className="shrink-0 text-[10px] px-2 py-0.5 bg-[#1A1A40] text-[#B8960C] font-bold tracking-wider"
-                                    style={{
-                                      fontFamily: "var(--font-noto-sans-jp), sans-serif",
-                                    }}
-                                  >
-                                    奥義
-                                  </span>
-                                </>
-                              ) : topic.type === "work" ? (
-                                <>
-                                  <span
-                                    className="text-[#2D2D2D] text-sm flex-1"
-                                    style={{
-                                      fontFamily: "var(--font-noto-sans-jp), sans-serif",
-                                    }}
-                                  >
-                                    {topic.text.replace(/\s*work$/, "")}
-                                  </span>
-                                  <span
-                                    className="shrink-0 text-[10px] px-2 py-0.5 bg-[#B8960C]/10 text-[#B8960C] border border-[#B8960C]/30 font-bold"
-                                    style={{
-                                      fontFamily: "var(--font-noto-sans-jp), sans-serif",
-                                    }}
-                                  >
-                                    実践
-                                  </span>
-                                </>
-                              ) : (
+                            {topic.type === "okugi" ? (
+                              <>
                                 <span
-                                  className="text-[#2D2D2D] text-sm"
+                                  className="text-[#2D2D2D]/40 text-sm flex-1"
                                   style={{
                                     fontFamily: "var(--font-noto-sans-jp), sans-serif",
                                   }}
                                 >
-                                  {topic.text}
+                                  {topic.text.replace("（奥義）", "")}
                                 </span>
-                              )}
-                            </li>
-                          ))}
-                        </ul>
-                      )}
+                                <span
+                                  className="shrink-0 text-[10px] px-2 py-0.5 bg-[#1A1A40] text-[#B8960C] font-bold tracking-wider"
+                                  style={{
+                                    fontFamily: "var(--font-noto-sans-jp), sans-serif",
+                                  }}
+                                >
+                                  奥義
+                                </span>
+                              </>
+                            ) : topic.type === "work" ? (
+                              <>
+                                <span
+                                  className="text-[#2D2D2D] text-sm flex-1"
+                                  style={{
+                                    fontFamily: "var(--font-noto-sans-jp), sans-serif",
+                                  }}
+                                >
+                                  {topic.text.replace(/\s*work$/, "")}
+                                </span>
+                                <span
+                                  className="shrink-0 text-[10px] px-2 py-0.5 bg-[#B8960C]/10 text-[#B8960C] border border-[#B8960C]/30 font-bold"
+                                  style={{
+                                    fontFamily: "var(--font-noto-sans-jp), sans-serif",
+                                  }}
+                                >
+                                  実践
+                                </span>
+                              </>
+                            ) : (
+                              <span
+                                className="text-[#2D2D2D] text-sm"
+                                style={{
+                                  fontFamily: "var(--font-noto-sans-jp), sans-serif",
+                                }}
+                              >
+                                {topic.text}
+                              </span>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   </div>
                 </div>

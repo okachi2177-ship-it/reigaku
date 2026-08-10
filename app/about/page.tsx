@@ -287,7 +287,7 @@ export default function AboutPage() {
                 style={{ fontFamily: "var(--font-noto-sans-jp), sans-serif" }}
               >
                 <p>
-                  零学は生き方を仕組化することです。生き方とは悩み、不安がない生き方です。マンツーマントレーニングで理論をインストール、実践することで揺るぎない判断軸を作っていきます。
+                  零学は生き方を仕組化することです。生き方とは悩み、不安がない生き方です。零学理論完全マスターコースで理論をインストール、実践することで揺るぎない判断軸を作っていきます。
                 </p>
                 <p>
                   零学は特定な考え方に偏らないバランス学になります。
@@ -451,7 +451,7 @@ export default function AboutPage() {
                     className="text-white/80 text-sm leading-loose space-y-1"
                     style={{ fontFamily: "var(--font-noto-sans-jp), sans-serif" }}
                   >
-                    <p>零学マンツーマントレーニング</p>
+                    <p>零学理論完全マスターコース</p>
                     <p>零会</p>
                   </div>
                 </div>

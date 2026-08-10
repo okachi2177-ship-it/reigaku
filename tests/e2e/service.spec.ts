@@ -15,18 +15,18 @@ test.describe("サービス詳細ページ (/service)", () => {
     ).toBeVisible();
   });
 
-  test("マンツーマントレーニングセクション: 見出しが表示される", async ({
+  test("零学理論完全マスターコースセクション: 見出しが表示される", async ({
     page,
   }) => {
-    await expect(page.getByText("零学マンツーマントレーニング").first()).toBeVisible();
+    await expect(page.getByText("零学理論完全マスターコース").first()).toBeVisible();
   });
 
-  test("マンツーマントレーニング: 料金¥753,500が表示される", async ({ page }) => {
-    await expect(page.getByText("¥753,500")).toBeVisible();
+  test("零学理論完全マスターコース: 料金¥885,500が表示される", async ({ page }) => {
+    await expect(page.getByText("¥885,500")).toBeVisible();
   });
 
-  test("マンツーマントレーニング: 詳細情報が表示される", async ({ page }) => {
-    await expect(page.getByText("60〜90分 × 14日間")).toBeVisible();
+  test("零学理論完全マスターコース: 詳細情報が表示される", async ({ page }) => {
+    await expect(page.getByText("60〜90分 × 13日間")).toBeVisible();
     await expect(page.getByText("対面 or Zoom")).toBeVisible();
     await expect(page.getByText("銀行振込")).toBeVisible();
   });
@@ -37,7 +37,7 @@ test.describe("サービス詳細ページ (/service)", () => {
   });
 
   test("カリキュラムセクションが表示される", async ({ page }) => {
-    await expect(page.getByText("14日間のカリキュラム")).toBeVisible();
+    await expect(page.getByText("13日間のカリキュラム")).toBeVisible();
   });
 
   test("分割払いセクション: 3回払いが表示される", async ({ page }) => {
@@ -47,12 +47,12 @@ test.describe("サービス詳細ページ (/service)", () => {
     await expect(page.getByText("12回払い")).toBeVisible();
   });
 
-  test("トレーニングまでの流れが表示される", async ({ page }) => {
-    await expect(page.getByText("トレーニングまでの流れ")).toBeVisible();
+  test("受講までの流れが表示される", async ({ page }) => {
+    await expect(page.getByText("受講までの流れ")).toBeVisible();
     await expect(page.getByText("契約")).toBeVisible();
     await expect(page.getByText("日程調整")).toBeVisible();
     await expect(page.getByText("お支払い")).toBeVisible();
-    await expect(page.getByText("トレーニング開始")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "受講開始" })).toBeVisible();
   });
 
   test("零会セクション: 料金¥13,200が表示される", async ({ page }) => {

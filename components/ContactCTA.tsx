@@ -25,7 +25,7 @@ export default function ContactCTA() {
             >
               零学マネジメントについてのご質問、
               <br />
-              マンツーマントレーニングのご相談はこちらから。
+              零学理論完全マスターコースのご相談はこちらから。
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link

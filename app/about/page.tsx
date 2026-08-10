@@ -7,7 +7,7 @@ import FreeTrialCTA from "@/components/FreeTrialCTA";
 export const metadata: Metadata = {
   title: "プロフィール・思い | 零学コンサルタント",
   description:
-    "零学提唱者 岡地 俊明のプロフィール。30年以上にわたる探究の末に体系化した「零学」の誕生と、「零」に込めた想い、経営と子どもたちへの想いをご紹介します。",
+    "零学コンサルタント 岡地 俊明のプロフィール。30年以上にわたる探究の末に体系化した「零学」の誕生と、「零」に込めた想い、経営と子どもたちへの想いをご紹介します。",
 };
 
 export default function AboutPage() {
@@ -60,7 +60,7 @@ export default function AboutPage() {
                 <div className="relative w-48 h-48 sm:w-64 sm:h-64 rounded-full overflow-hidden border-4 border-[#B8960C]/30 mb-6">
                   <Image
                     src="/images/profile.jpg"
-                    alt="零学提唱者 岡地 俊明"
+                    alt="零学コンサルタント 岡地 俊明"
                     fill
                     sizes="(min-width: 640px) 256px, 192px"
                     className="object-cover"
@@ -77,7 +77,7 @@ export default function AboutPage() {
                   className="text-[#B8960C] text-sm tracking-widest text-center"
                   style={{ fontFamily: "var(--font-noto-sans-jp), sans-serif" }}
                 >
-                  提唱者
+                  零学コンサルタント
                 </p>
               </div>
             </FadeInSection>
@@ -372,7 +372,7 @@ export default function AboutPage() {
                     className="text-[#B8960C] font-bold"
                     style={{ fontFamily: "var(--font-noto-serif-jp), serif" }}
                   >
-                    提唱者
+                    零学コンサルタント
                   </p>
                   <p
                     className="text-[#2D2D2D] text-xl font-bold mt-1"
@@ -430,7 +430,7 @@ export default function AboutPage() {
                     className="text-white/50 text-sm w-44 shrink-0"
                     style={{ fontFamily: "var(--font-noto-sans-jp), sans-serif" }}
                   >
-                    提唱者
+                    零学コンサルタント
                   </span>
                   <span
                     className="text-white font-bold"

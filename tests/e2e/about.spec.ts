@@ -19,9 +19,9 @@ test.describe("プロフィールページ (/about)", () => {
     await expect(page.getByText("コンサルタントプロフィール")).toBeVisible();
   });
 
-  test("提唱者「岡地 俊明」が表示される", async ({ page }) => {
+  test("零学コンサルタント「岡地 俊明」が表示される", async ({ page }) => {
     await expect(page.getByText("岡地 俊明").first()).toBeVisible();
-    await expect(page.getByText("提唱者").first()).toBeVisible();
+    await expect(page.getByText("零学コンサルタント").first()).toBeVisible();
   });
 
   test("プロフィールの経歴が表示される", async ({ page }) => {

@@ -3,6 +3,7 @@ import Link from "next/link";
 import FadeInSection from "@/components/FadeInSection";
 import ContactCTA from "@/components/ContactCTA";
 import FreeTrialCTA from "@/components/FreeTrialCTA";
+import GoogleReviews from "@/components/GoogleReviews";
 import TestimonialsCarousel from "@/components/TestimonialsCarousel";
 
 export const metadata: Metadata = {
@@ -397,6 +398,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <GoogleReviews />
 
       <TestimonialsCarousel />
 

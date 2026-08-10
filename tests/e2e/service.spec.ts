@@ -31,8 +31,10 @@ test.describe("サービス詳細ページ (/service)", () => {
     await expect(page.getByText("銀行振込")).toBeVisible();
   });
 
-  test("零会無料チケット特典が表示される", async ({ page }) => {
-    await expect(page.getByText("零会 無料チケット特典").first()).toBeVisible();
+  test("REI Lounge 無料チケット特典が表示される", async ({ page }) => {
+    await expect(
+      page.getByText("REI Lounge 無料チケット特典").first()
+    ).toBeVisible();
     await expect(page.getByText("79,200円相当")).toBeVisible();
   });
 
@@ -55,8 +57,8 @@ test.describe("サービス詳細ページ (/service)", () => {
     await expect(page.getByRole("heading", { name: "受講開始" })).toBeVisible();
   });
 
-  test("零会セクション: 料金¥13,200が表示される", async ({ page }) => {
-    await expect(page.getByText("零会").first()).toBeVisible();
+  test("REI Lounge セクション: 料金¥13,200が表示される", async ({ page }) => {
+    await expect(page.getByText("REI Lounge").first()).toBeVisible();
     await expect(page.getByText("¥13,200").first()).toBeVisible();
     await expect(page.getByText("平日毎日 22:05〜22:45")).toBeVisible();
   });

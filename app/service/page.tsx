@@ -5,9 +5,9 @@ import FreeTrialCTA from "@/components/FreeTrialCTA";
 import CurriculumAccordion from "@/components/CurriculumAccordion";
 
 export const metadata: Metadata = {
-  title: "サービス詳細 | 零学理論完全マスターコース・零会",
+  title: "サービス詳細 | 零学理論完全マスターコース・REI Lounge",
   description:
-    "零学理論完全マスターコース（885,500円・税込）と零会（月額13,200円）の詳細。1対1での6ヶ月伴走サポートで永久的な変化をもたらします。",
+    "零学理論完全マスターコース（885,500円・税込）と REI Lounge（月額13,200円）の詳細。1対1での6ヶ月伴走サポートで永久的な変化をもたらします。",
 };
 
 const installmentPlans = [
@@ -215,14 +215,14 @@ export default function ServicePage() {
                         className="text-white font-bold text-lg mb-3"
                         style={{ fontFamily: "var(--font-noto-serif-jp), serif" }}
                       >
-                        零会 無料チケット特典
+                        REI Lounge 無料チケット特典
                       </h4>
                       <p
                         className="text-white/70 text-sm leading-relaxed"
                         style={{ fontFamily: "var(--font-noto-sans-jp), sans-serif" }}
                       >
                         本コース受講者には、受講開始から<strong className="text-[#C9A84C]">6ヶ月間</strong>、
-                        零会への参加チケットを無料でプレゼント。
+                        REI Lounge への参加チケットを無料でプレゼント。
                       </p>
                       <p className="text-[#C9A84C] text-sm mt-3 font-bold"
                         style={{ fontFamily: "var(--font-noto-sans-jp), sans-serif" }}>
@@ -468,7 +468,7 @@ export default function ServicePage() {
         </div>
       </section>
 
-      {/* 零会 Section */}
+      {/* REI Lounge Section */}
       <section className="py-24 px-4 sm:px-8 lg:px-16 bg-[#1A1A40]">
         <div className="max-w-6xl mx-auto">
           <FadeInSection>
@@ -483,7 +483,7 @@ export default function ServicePage() {
                 className="text-3xl sm:text-4xl font-bold text-white"
                 style={{ fontFamily: "var(--font-noto-serif-jp), serif" }}
               >
-                零会
+                REI Lounge
               </h2>
               <p
                 className="text-white/60 mt-4"
@@ -627,7 +627,7 @@ export default function ServicePage() {
                       style={{ fontFamily: "var(--font-noto-sans-jp), sans-serif" }}
                     >
                       <span className="text-[#B8960C] shrink-0">✦</span>
-                      リアル零会 参加費無料
+                      リアル REI Lounge 参加費無料
                     </li>
                     <li
                       className="text-white/70 text-sm flex items-start gap-2"

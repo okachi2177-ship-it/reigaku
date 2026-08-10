@@ -452,7 +452,7 @@ export default function AboutPage() {
                     style={{ fontFamily: "var(--font-noto-sans-jp), sans-serif" }}
                   >
                     <p>零学理論完全マスターコース</p>
-                    <p>零会</p>
+                    <p>REI Lounge</p>
                   </div>
                 </div>
 

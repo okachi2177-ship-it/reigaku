@@ -20,9 +20,9 @@ const processSteps = [
   },
   {
     number: "02",
-    title: "日常生活・零会参加で癖づけ",
+    title: "日常生活・REI Lounge 参加で癖づけ",
     description:
-      "学んだ理論を日々の生活で実践。零会への定期参加を通じて、理論を身体に定着させる。",
+      "学んだ理論を日々の生活で実践。REI Lounge への定期参加を通じて、理論を身体に定着させる。",
   },
   {
     number: "03",

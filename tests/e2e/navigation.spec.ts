@@ -14,7 +14,7 @@ test.describe("ナビゲーション", () => {
     const nav = page.getByRole("navigation", { name: "メインナビゲーション" });
     await expect(nav.getByRole("link", { name: "TOP" })).toBeVisible();
     await expect(nav.getByRole("link", { name: "サービス詳細" })).toBeVisible();
-    await expect(nav.getByRole("link", { name: "零会" })).toBeVisible();
+    await expect(nav.getByRole("link", { name: "REI Lounge" })).toBeVisible();
     await expect(nav.getByRole("link", { name: "プロフィール" })).toBeVisible();
     await expect(nav.getByRole("link", { name: "お問い合わせ" })).toBeVisible();
   });
@@ -28,13 +28,15 @@ test.describe("ナビゲーション", () => {
     await expect(page.getByRole("heading", { name: "サービス詳細" })).toBeVisible();
   });
 
-  test("零会ページへ遷移できる", async ({ page }) => {
+  test("REI Lounge ページへ遷移できる", async ({ page }) => {
     await page
       .getByRole("navigation", { name: "メインナビゲーション" })
-      .getByRole("link", { name: "零会" })
+      .getByRole("link", { name: "REI Lounge" })
       .click();
     await expect(page).toHaveURL(/\/reikai/);
-    await expect(page.getByRole("heading", { name: "零会" }).first()).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "REI Lounge", exact: true }).first()
+    ).toBeVisible();
   });
 
   test("プロフィールページへ遷移できる", async ({ page }) => {

@@ -20,7 +20,7 @@ export async function POST(request: Request) {
 
     const categoryLabel: Record<string, string> = {
       training: "零学理論完全マスターコースについて",
-      reikai: "零会について",
+      reikai: "REI Lounge について",
       other: "その他",
     };
 

@@ -1,13 +1,23 @@
 import { Resend } from "resend";
 import { NextResponse } from "next/server";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 const TO_EMAIL = "reigaku.info@gmail.com";
 const FROM_EMAIL = "零学マネジメント <noreply@reigaku.online>";
 
 export async function POST(request: Request) {
   try {
+    // Resend はリクエスト時に生成する。モジュール読み込み時に生成すると、
+    // APIキーの無いビルド環境で next build のページデータ収集が失敗する
+    const apiKey = process.env.RESEND_API_KEY;
+    if (!apiKey) {
+      console.error("RESEND_API_KEY is not set");
+      return NextResponse.json(
+        { error: "メールの送信に失敗しました" },
+        { status: 500 }
+      );
+    }
+    const resend = new Resend(apiKey);
+
     const { name, email, phone, category, message } = await request.json();
 
     // Basic validation

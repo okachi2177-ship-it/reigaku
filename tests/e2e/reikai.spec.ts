@@ -55,16 +55,16 @@ test.describe("零会ページ (/reikai)", () => {
     await expect(page.getByText("¥3,300").first()).toBeVisible();
   });
 
-  test("マンツーマントレーニング受講者への特典が表示される", async ({ page }) => {
-    await expect(page.getByText("零学マンツーマントレーニング受講者への特典").first()).toBeVisible();
+  test("零学理論完全マスターコース受講者への特典が表示される", async ({ page }) => {
+    await expect(page.getByText("零学理論完全マスターコース受講者への特典").first()).toBeVisible();
     await expect(page.getByText("79,200円相当の特典")).toBeVisible();
   });
 
-  test("「零学マンツーマントレーニングを見る」リンクがサービスページに遷移する", async ({
+  test("「零学理論完全マスターコースを見る」リンクがサービスページに遷移する", async ({
     page,
   }) => {
     await page
-      .getByRole("link", { name: /零学マンツーマントレーニングを見る/ })
+      .getByRole("link", { name: /零学理論完全マスターコースを見る/ })
       .click();
     await expect(page).toHaveURL(/\/service/);
   });

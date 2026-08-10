@@ -7,7 +7,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "零会 | Zoomで集まって荷をおろす会",
   description:
-    "零会はZoomで集まって荷をおろす会です。平日毎晩22:05〜、荷おろし・不足を疑う・日替わりメソッドで振動数を上げます。月額13,200円（税込）。零学マンツーマントレーニング受講者は6ヶ月間無料。",
+    "零会はZoomで集まって荷をおろす会です。平日毎晩22:05〜、荷おろし・不足を疑う・日替わりメソッドで振動数を上げます。月額13,200円（税込）。零学理論完全マスターコース受講者は6ヶ月間無料。",
 };
 
 const timeSchedule = [
@@ -735,7 +735,7 @@ export default function ReikaiPage() {
         </div>
       </section>
 
-      {/* マンツーマントレーニング特典 */}
+      {/* 零学理論完全マスターコース特典 */}
       <section className="py-24 px-4 sm:px-8 lg:px-16 bg-[#FAFAF5]">
         <div className="max-w-4xl mx-auto">
           <FadeInSection>
@@ -750,7 +750,7 @@ export default function ReikaiPage() {
                 className="text-3xl sm:text-4xl font-bold text-[#2D2D2D]"
                 style={{ fontFamily: "var(--font-noto-serif-jp), serif" }}
               >
-                零学マンツーマントレーニング
+                零学理論完全マスターコース
                 <br className="sm:hidden" />
                 受講者への特典
               </h2>
@@ -772,7 +772,7 @@ export default function ReikaiPage() {
                     className="text-white/70 text-sm leading-relaxed mb-4"
                     style={{ fontFamily: "var(--font-noto-sans-jp), sans-serif" }}
                   >
-                    零学マンツーマントレーニング受講者には、受講開始から
+                    零学理論完全マスターコース受講者には、受講開始から
                     <strong className="text-[#C9A84C]">6ヶ月間</strong>、
                     零会への参加チケットを無料でプレゼント。
                   </p>
@@ -788,7 +788,7 @@ export default function ReikaiPage() {
                       className="inline-block bg-[#B8960C] hover:bg-[#C9A84C] text-white text-sm px-8 py-3 transition-colors duration-200"
                       style={{ fontFamily: "var(--font-noto-sans-jp), sans-serif" }}
                     >
-                      零学マンツーマントレーニングを見る →
+                      零学理論完全マスターコースを見る →
                     </Link>
                   </div>
                 </div>

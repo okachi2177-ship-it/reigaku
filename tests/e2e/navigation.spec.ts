@@ -62,8 +62,9 @@ test.describe("ナビゲーション", () => {
       .getByRole("link", { name: "REI Lounge" })
       .click();
     await expect(page).toHaveURL(/\/reikai/);
+    await expect(page).toHaveTitle(/REI Lounge/);
     await expect(
-      page.getByRole("heading", { name: "REI Lounge", exact: true }).first()
+      page.getByRole("heading", { level: 1, name: /いい人じゃなくてもいい/ })
     ).toBeVisible();
   });
 

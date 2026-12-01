@@ -1,4 +1,5 @@
 import Link from "next/link";
+import NavAnchor from "@/components/NavAnchor";
 import { navLinks, LINE_URL, X_URL, INSTAGRAM_URL } from "@/lib/constants";
 
 export default function Footer() {
@@ -77,14 +78,15 @@ export default function Footer() {
             </h3>
             <nav className="flex flex-col gap-3" aria-label="フッターナビゲーション">
               {navLinks.map((link) => (
-                <Link
+                <NavAnchor
                   key={link.href}
                   href={link.href}
+                  isStatic={link.isStatic}
                   className="text-white/70 hover:text-[#C9A84C] text-sm transition-colors duration-200"
                   style={{ fontFamily: "var(--font-noto-sans-jp), sans-serif" }}
                 >
                   {link.label}
-                </Link>
+                </NavAnchor>
               ))}
             </nav>
           </div>

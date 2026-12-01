@@ -1,87 +1,69 @@
 import { test, expect } from "@playwright/test";
 
-test.describe("REI Lounge ページ (/reikai)", () => {
+// /reikai は public/reikai/index.html（外部制作の REI Lounge LP）を rewrite で配信している
+test.describe("REI Lounge LP (/reikai)", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/reikai");
   });
 
   test("ページタイトルが正しい", async ({ page }) => {
-    await expect(page).toHaveTitle(/REI Lounge/);
+    await expect(page).toHaveTitle("REI Lounge｜今夜、荷をおろす時間");
   });
 
-  test("ページヒーロー: 見出しが表示される", async ({ page }) => {
+  test("ファーストビューのキャッチコピーが表示される", async ({ page }) => {
     await expect(
-      page.getByRole("heading", { name: "REI Lounge", exact: true }).first()
+      page.getByRole("heading", { level: 1, name: /いい人じゃなくてもいい/ })
     ).toBeVisible();
-    await expect(page.getByText("Zoomで集まって荷をおろす会")).toBeVisible();
   });
 
-  test("REI Lounge とはセクションが表示される", async ({ page }) => {
-    await expect(page.getByText("REI Lounge とは").first()).toBeVisible();
-    await expect(page.getByText("荷をおろす会")).toBeVisible();
+  test("主要セクションの見出しが表示される", async ({ page }) => {
+    for (const name of [
+      "こんな夜、ありませんか？",
+      "参加した人に、起きていること",
+      "あなたの「荷」は、いまどれくらい？",
+      "参加までは、3ステップだけ",
+      "料金",
+      "よくあるご質問",
+    ]) {
+      await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
+    }
   });
 
-  test("荷をのせている度チェックセクションが表示される", async ({ page }) => {
-    await expect(page.getByText("荷をのせている度チェック")).toBeVisible();
-    await expect(page.getByText("あなたはいくつ当てはまりますか？")).toBeVisible();
+  test("画像がすべて読み込まれる", async ({ page }) => {
+    const imgs = page.locator("img");
+    await expect(imgs).toHaveCount(3);
+    for (const img of await imgs.all()) {
+      await img.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth))
+        .toBeGreaterThan(0);
+    }
   });
 
-  test("チェック項目が表示される", async ({ page }) => {
-    await expect(
-      page.getByText("話している途中で何を言おうとしていたか忘れることがある")
-    ).toBeVisible();
-    await expect(page.getByText("ちょっとしたことでイライラする、または不安を感じる")).toBeVisible();
+  test("申込みボタンが LINE 登録に向いている", async ({ page }) => {
+    const cta = page.getByRole("link", { name: /無料で参加してみる/ }).first();
+    await expect(cta).toHaveAttribute("href", "https://lin.ee/TZTOM2h");
   });
 
-  test("日替わりメニューセクションが表示される", async ({ page }) => {
-    await expect(page.getByText("日替わりメニュー").first()).toBeVisible();
-    await expect(page.getByText("幸せの呼吸")).toBeVisible();
-    await expect(page.getByText("魔法の呟き")).toBeVisible();
-    await expect(page.getByText("I love me（自愛）")).toBeVisible();
-    await expect(page.getByText("ニヤニヤメソッド")).toBeVisible();
-  });
-
-  test("荷おろし例文セクションが表示される", async ({ page }) => {
-    await expect(page.getByText("荷おろし 例文").first()).toBeVisible();
-    await expect(page.getByText("お金の問題")).toBeVisible();
-    await expect(page.getByText("家族")).toBeVisible();
-    await expect(page.getByText("恋愛")).toBeVisible();
-  });
-
-  test("REI Lounge 詳細: 料金が表示される", async ({ page }) => {
-    await expect(page.getByText("REI Lounge 詳細")).toBeVisible();
-    await expect(page.getByText("¥13,200").first()).toBeVisible();
-    await expect(page.getByText("無料").first()).toBeVisible();
-    await expect(page.getByText("¥3,300").first()).toBeVisible();
-  });
-
-  test("零学理論完全マスターコース受講者への特典が表示される", async ({ page }) => {
-    await expect(page.getByText("零学理論完全マスターコース受講者への特典").first()).toBeVisible();
-    await expect(page.getByText("79,200円相当の特典")).toBeVisible();
-  });
-
-  test("ページ内アンカーメニューが表示され、セクションに移動できる", async ({
-    page,
-  }) => {
-    const sectionNav = page.getByRole("navigation", {
-      name: "ページ内ナビゲーション",
-    });
-    await expect(sectionNav).toBeVisible();
-    await expect(
-      sectionNav.getByRole("link", { name: "REI Loungeとは" })
-    ).toBeVisible();
-
-    await sectionNav.getByRole("link", { name: "日替わりメニュー" }).click();
-    await expect(page).toHaveURL(/#menu$/);
-    await expect(page.locator("#menu")).toBeInViewport();
-  });
-
-  test("「零学理論完全マスターコースを見る」リンクがサービスページに遷移する", async ({
-    page,
-  }) => {
+  test("セルフチェックをタップすると件数が増える", async ({ page }) => {
     await page
-      .getByRole("link", { name: /零学理論完全マスターコースを見る/ })
+      .getByRole("button", { name: "布団に入っても、頭の中のおしゃべりが止まらない" })
       .click();
-    await expect(page).toHaveURL(/\/service/);
+    await expect(page.locator("#sc-count")).toHaveText("1");
+    await expect(page.locator("#sc-label")).toHaveText("身軽");
+  });
+
+  test("特定商取引法に基づく表記がポップアップで開閉できる", async ({ page }) => {
+    await page.getByRole("link", { name: "特定商取引法に基づく表記" }).click();
+    const dialog = page.getByRole("dialog", { name: "特定商取引法に基づく表記" });
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole("button", { name: "閉じる" }).click();
+    await expect(dialog).toBeHidden();
+  });
+
+  test("末尾スラッシュ付き URL は /reikai に寄せられる", async ({ page }) => {
+    await page.goto("/reikai/");
+    await expect(page).toHaveURL(/\/reikai$/);
+    await expect(page).toHaveTitle(/REI Lounge/);
   });
 });

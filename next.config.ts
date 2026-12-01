@@ -15,6 +15,11 @@ const securityHeaders = [
 // 「末尾スラッシュを持たず、かつ /game/ 配下にある」この URL を正式な入口とする。
 const GAME_ENTRY = "/game/play";
 
+// REI Lounge LP(public/reikai/)は外部制作の単体完結 HTML。
+// 末尾スラッシュなしの `/reikai` を正式URLとし（`/reikai/` は既定挙動で 308 → `/reikai`）、
+// そのため LP 内の画像は相対パスではなく `/reikai/images/...` の絶対パスで参照している。
+const REIKAI_ENTRY = "/reikai";
+
 const noStore = [{ key: "Cache-Control", value: "public, max-age=0, must-revalidate" }];
 const immutable = [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }];
 
@@ -40,7 +45,10 @@ const nextConfig: NextConfig = {
   ],
   // public/ はパス完全一致でしか配信されないため、入口URLを index.html へ解決する
   rewrites: async () => ({
-    beforeFiles: [{ source: GAME_ENTRY, destination: "/game/index.html" }],
+    beforeFiles: [
+      { source: GAME_ENTRY, destination: "/game/index.html" },
+      { source: REIKAI_ENTRY, destination: "/reikai/index.html" },
+    ],
     afterFiles: [],
     fallback: [],
   }),

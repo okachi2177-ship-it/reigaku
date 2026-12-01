@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import NavAnchor from "@/components/NavAnchor";
 import { navLinks, LINE_URL, X_URL, INSTAGRAM_URL } from "@/lib/constants";
 
 export default function Header() {
@@ -91,9 +92,10 @@ export default function Header() {
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-3 xl:gap-6" aria-label="メインナビゲーション">
             {navLinks.map((link) => (
-              <Link
+              <NavAnchor
                 key={link.href}
                 href={link.href}
+                isStatic={link.isStatic}
                 className={`text-xs xl:text-sm tracking-wide whitespace-nowrap transition-colors duration-200 relative group ${
                   isScrolled
                     ? "text-white/90 hover:text-[#C9A84C]"
@@ -103,7 +105,7 @@ export default function Header() {
               >
                 {link.label}
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#B8960C] transition-all duration-300 group-hover:w-full" />
-              </Link>
+              </NavAnchor>
             ))}
           </nav>
 
@@ -144,15 +146,16 @@ export default function Header() {
           aria-label="モバイルナビゲーション"
         >
           {navLinks.map((link) => (
-            <Link
+            <NavAnchor
               key={link.href}
               href={link.href}
+              isStatic={link.isStatic}
               className="text-white/90 hover:text-[#C9A84C] text-base py-2 border-b border-white/10 transition-colors duration-200"
               onClick={() => setIsMobileMenuOpen(false)}
               style={{ fontFamily: "var(--font-noto-sans-jp), sans-serif" }}
             >
               {link.label}
-            </Link>
+            </NavAnchor>
           ))}
         </nav>
       </div>

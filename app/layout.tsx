@@ -27,6 +27,15 @@ export const metadata: Metadata = {
   description:
     "零学マネジメントは、偏った思考を零ポイントに戻し、中立な位置にする学問です。マインドワンダリングを静め、すべての体験を充足に転換させます。",
   keywords: ["零学", "零学マネジメント", "マインドワンダリング", "思考", "コンサルタント"],
+  // public/ 直下のファビコン。REI Lounge LP（public/reikai/index.html）も同じファイルを参照している
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
+  },
   openGraph: {
     type: "website",
     locale: "ja_JP",
